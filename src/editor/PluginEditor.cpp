@@ -1,3 +1,4 @@
+#include "BrandHead.h"
 #include "WoodData.h"
 #include "PluginEditor.h"
 #include "Layout.h"
@@ -18,7 +19,7 @@ inline float clampf (float v, float a, float b) { return jlimit (a, b, v); }
 inline String U (const char* c) { return String::fromUTF8 (c); }
 inline float l2d (float x) { return 20.0f * std::log10 (std::max (x, 1.0e-9f)); }
 const Colour BC[4] { Colour (0xff6CC9F5), Colour (0xff02EBBA), Colour (0xffFFD100), Colour (0xffFF7BB1) };
-constexpr float WH = 680.0f;   // plugin window height (the 40 px preview rig of the mockup is not part of the plugin)
+constexpr float WH = 656.0f;   // plugin window height (the 40 px preview rig of the mockup is not part of the plugin)
 constexpr float RIGH = 40.0f;
 
 // ---------------------------------------------------------------- number formats (same as the mockup)
@@ -52,10 +53,9 @@ Image makeWood (uint32_t, bool edgeRight)
     return edgeRight ? imgL : imgR;
 }
 
-std::unique_ptr<Drawable> makeLogo()
+std::unique_ptr<Drawable> makeLogo()      // the Studio 87 cat head of this product (BrandHead.h)
 {
-    static const char* svg = R"(<svg xmlns="http://www.w3.org/2000/svg" viewBox="-232 -22 464 440"><path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="#0E0D0C" stroke="#F4EFE6" stroke-width="12" stroke-linejoin="round"/><path d="M153 164 C105 153 50 193 33 243 C88 255 144 223 153 164 Z" fill="#F4EFE6"/><path d="M-153 164 C-105 153 -50 193 -33 243 C-88 255 -144 223 -153 164 Z" fill="#F4EFE6"/></svg>)";
-    if (auto xml = XmlDocument::parse (svg)) return Drawable::createFromSVG (*xml);
+    if (auto xml = XmlDocument::parse (String::fromUTF8 (kBrandHead))) return Drawable::createFromSVG (*xml);
     return {};
 }
 constexpr float BX[4] = { 60, 352, 643, 935 };
@@ -647,10 +647,9 @@ struct ClawShaperEditor::Impl
         for (const auto& b : layout::boxes0)
         {
             const String cls (b.cls);
-            if (cls == "rig" || cls == "tag" || cls == "ms" || cls == "lamp") continue;
+            if (cls == "rig" || cls == "foot" || cls == "tag" || cls == "ms" || cls == "lamp") continue;
             auto r = R (b.r);
             if (cls == "main") r.setHeight (WH);
-            if (cls == "foot") r.translate (0, -RIGH);
             if (cls == "hdr") g.setColour (t.plate2); else if (cls == "main") g.setColour (t.plate); else g.setColour (argb (b.bg));
             if (b.rad > 0) g.fillRoundedRectangle (r, b.rad); else g.fillRect (r);
             if (b.bd > 0) { g.setColour (cls == "hdr" || cls == "foot" ? t.line : argb (b.bc)); if (b.rad > 0) g.drawRoundedRectangle (r.reduced (0.5f), b.rad, b.bd); else if (cls == "foot") g.drawHorizontalLine ((int) r.getY(), r.getX(), r.getRight()); else g.drawRect (r, b.bd); }
@@ -676,7 +675,7 @@ struct ClawShaperEditor::Impl
             g.setFont (theme::font (FontKind::mono, s.fs).withExtraKerningFactor (s.ls / s.fs)); g.setColour (argb (s.col));
             g.drawText (str, Rectangle<float> (s.r.x, s.r.y - 2, s.r.w + 30, s.r.h + 4), Justification::centredLeft, false);
         }
-        if (logo) logo->drawWithin (g, Rectangle<float> (62, 7, 32, 32), RectanglePlacement::centred, 1.0f);
+        if (logo) logo->drawWithin (g, Rectangle<float> (61.0f, 5.0f, 36.0f, 36.0f), RectanglePlacement::centred, 1.0f);
         for (const auto& it : items) paintItem (g, it);
         // latency and ceiling note
         g.setColour (Colour (0xff6CC9F5)); g.setFont (theme::font (FontKind::regular, 10.0f).withExtraKerningFactor (0.6f / 10.0f));
@@ -689,11 +688,7 @@ struct ClawShaperEditor::Impl
         }
         // unused bands are greyed out
         for (int b = nb; b < 4; ++b) { g.setColour (Colours::black.withAlpha (0.55f)); g.fillRoundedRectangle (BX[b], 304, 285.5f, 344, 4.0f); }
-        // footer
-        g.setColour (t.dim); g.setFont (theme::font (FontKind::regular, 12.0f).withExtraKerningFactor (1.0f / 12.0f));
-        g.drawText (U ("Studio 87 \xc2\xb7 ClawShaper v") + JucePlugin_VersionString, Rectangle<float> (64, 696 - RIGH, 500, 24), Justification::centredLeft, false);
-        g.drawText (U ("1280 \xc3\x97 680 px"), Rectangle<float> (1028, 696 - RIGH, 200, 24), Justification::centredRight, false);
-        if (toastTicks > 0) { auto r = Rectangle<float> (440, 628, 400, 26); g.setColour (Colours::black); g.fillRoundedRectangle (r, 5); g.setColour (theme::selb); g.drawRoundedRectangle (r.reduced (0.5f), 5, 1); g.setColour (t.ink); g.setFont (theme::font (FontKind::regular, 14.0f)); g.drawText (toastText, r, Justification::centred, false); }
+        if (toastTicks > 0) { auto r = Rectangle<float> (440, 618, 400, 26); g.setColour (Colours::black); g.fillRoundedRectangle (r, 5); g.setColour (theme::selb); g.drawRoundedRectangle (r.reduced (0.5f), 5, 1); g.setColour (t.ink); g.setFont (theme::font (FontKind::regular, 14.0f)); g.drawText (toastText, r, Justification::centred, false); }
         if (tips && tipText.isNotEmpty() && tipItem >= 0)
         {
             const int tw = 296;
@@ -967,10 +962,10 @@ struct ClawShaperEditor::Impl
 ClawShaperEditor::ClawShaperEditor (ClawShaperProcessor& p) : AudioProcessorEditor (p), d (std::make_unique<Impl> (*this, p))
 {
     setOpaque (true);
-    setSize (1280, 680);
+    setSize (1280, (int) WH);
     setResizable (true, true);
     setResizeLimits (640, 340, 2560, 1360);
-    getConstrainer()->setFixedAspectRatio (1280.0 / 680.0);
+    getConstrainer()->setFixedAspectRatio (1280.0 / WH);
     setWantsKeyboardFocus (true);
     setRate ((bool) p.getSetting (setting::power, false) ? 12 : 30);
 }

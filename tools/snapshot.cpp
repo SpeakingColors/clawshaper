@@ -16,7 +16,7 @@ int main (int argc, char** argv)
     setp ("m.x1", 90.0f); setp ("m.x2", 4000.0f); setp ("b0.sus", -25.0f); setp ("b1.atk", 60.0f); setp ("b1.sus", -30.0f); setp ("b1.spd", 0.0f); setp ("b2.atk", 25.0f); setp ("b2.spd", 0.0f);
     std::unique_ptr<juce::AudioProcessorEditor> ed (proc.createEditor());
     const double sc = argc > 3 ? juce::String (argv[3]).getDoubleValue() : 1.0;
-    ed->setSize (juce::roundToInt (1280 * sc), juce::roundToInt (680 * sc));
+    ed->setSize (juce::roundToInt (1280 * sc), juce::roundToInt (656 * sc));
     const int frames = argc > 5 ? juce::String (argv[5]).getIntValue() : 60;
     juce::AudioBuffer<float> buf (2, 512);
     juce::MidiBuffer midi;

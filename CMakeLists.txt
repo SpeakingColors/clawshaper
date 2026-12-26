@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 # The release workflow passes the tag as CS_VERSION so menu, installer and release agree.
-set(CS_VERSION "0.1.1" CACHE STRING "Plugin version")
+set(CS_VERSION "0.1.2" CACHE STRING "Plugin version")
 project(ClawShaper VERSION ${CS_VERSION})
 
 set(CMAKE_CXX_STANDARD 17)
@@ -35,6 +35,7 @@ if(UNIX AND NOT APPLE)
     list(APPEND S87_FORMATS Standalone)      # the app the Linux installer adds to the menu
 endif()
 juce_add_plugin(ClawShaper
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/clawshaper-512.png" ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/clawshaper-256.png"
     COMPANY_NAME "Studio 87"
     PLUGIN_MANUFACTURER_CODE Stu8
     PLUGIN_CODE ClSh
