@@ -1,4 +1,4 @@
-Free and open source transient shaper with split bands and a limiter, by Studio 87 (VST3 and standalone app).
+Free and open source transient shaper with split bands and a limiter, by Studio 87 (VST3, on Linux also a small app).
 
 **New in v0.1.2**
 - Walnut wood and the newer Studio 87 cat head, no footer strip
